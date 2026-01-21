@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALL PRODUK LEXZY</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(-45deg, #001220, #00334e, #004d73, #006699);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            animation: twinkle linear infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+        }
+        
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 0 0 10px #00f3ff, 0 0 20px #00f3ff, 0 0 30px #00f3ff;
+            animation: neon 1.5s ease-in-out infinite alternate;
+        }
+        
+        @keyframes neon {
+            from { text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #00f3ff, 0 0 20px #00f3ff; }
+            to { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #00f3ff, 0 0 40px #00f3ff; }
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #00e6ff;
+            text-shadow: 0 0 5px #00f3ff;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-btn {
+            background: rgba(0, 247, 255, 0.2);
+            border: 2px solid #00f3ff;
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 5px #00f3ff;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+        
+        .nav-btn:hover {
+            background: rgba(0, 247, 255, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.8);
+        }
+        
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 147, 255, 0.2);
+            border: 2px solid #0093ff;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 5px #0093ff;
+            box-shadow: 0 0 10px rgba(0, 147, 255, 0.5);
+        }
+        
+        .social-btn:hover {
+            background: rgba(0, 147, 255, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(0, 147, 255, 0.8);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        section {
+            background: rgba(0, 13, 26, 0.7);
+            border: 1px solid #00f3ff;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #00f3ff;
+            margin-bottom: 25px;
+            text-align: center;
+            text-shadow: 0 0 10px #00f3ff;
+            font-size: 2rem;
+        }
+        
+        h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: #00e6ff;
+            margin: 20px 0 15px;
+            text-shadow: 0 0 5px #00e6ff;
+            font-size: 1.5rem;
+        }
+        
+        .product-list, .benefit-list, .language-list {
+            list-style-type: none;
+        }
+        
+        .product-list li, .benefit-list li, .language-list li {
+            background: rgba(0, 40, 80, 0.4);
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #00f3ff;
+            transition: transform 0.3s ease;
+        }
+        
+        .product-list li:hover, .benefit-list li:hover, .language-list li:hover {
+            transform: translateX(10px);
+            background: rgba(0, 40, 80, 0.6);
+        }
+        
+        .payment-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .qris-code {
+            max-width: 250px;
+            border: 3px solid #00f3ff;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+        }
+        
+        .copy-btn {
+            background: rgba(0, 247, 255, 0.2);
+            border: 2px solid #00f3ff;
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 5px #00f3ff;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .copy-btn:hover {
+            background: rgba(0, 247, 255, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.8);
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 247, 255, 0.9);
+            color: #001220;
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.8);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            opacity: 1;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            border-top: 1px solid #00f3ff;
+            background: rgba(0, 13, 26, 0.7);
+        }
+        
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .social-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <header>
+        <h1 class="logo">LIST PRODUK LEXZY</h1>
+        <p class="subtitle">Menyediakan berbagai produk dan jasa digital berkualitas tinggi</p>
+        
+        <nav>
+            <button class="nav-btn" onclick="scrollToSection('products')">📦 ALL PRODUK LEXZY</button>
+            <button class="nav-btn" onclick="scrollToSection('services')">🛠️ JASA LEXZY </button>
+            <button class="nav-btn" onclick="scrollToSection('benefits')">👾 BENEFIT PARTNER </button>
+            <button class="nav-btn" onclick="scrollToSection('languages')">🤖 LIST APK BUG</button>
+            <button class="nav-btn" onclick="scrollToSection('payment')">💳 Payment</button>
+        </nav>
+        
+        <div class="social-buttons">
+            <a href="https://t.me/PhantomCrash44" class="social-btn" target="_blank">
+                <i class="fab fa-telegram"></i> Channel Telegram
+            </a>
+            <a href="https://t.me/LexzyModss6666" class="social-btn" target="_blank">
+                <i class="fab fa-telegram"></i> Username Telegram
+            </a>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section id="products">
+            <h2>📦 ALL PRODUK MANUAL LEXZY</h2>
+            <ul class="product-list">
+                <li>🥵 SC DDOS FREE UPDATE</li>
+                <li>💳 APK BUG DEMON INFINITY</li>
+                <li>😈 APK BUG PHANTOM CRASH</li>
+                <li>📊 APK BUG SYAHID V7</li>
+                <li>🌪️ PT FUNCTION MENTARI</li>
+                <li>⚡ PT PRIBADI LEXZY</li>
+            </ul>
+        </section>
+        
+        <section id="services">
+            <h2>🛠️ ALL PRODUK JASA</h2>
+            <ul class="product-list">
+                <li>🌐 JASA RENAME ALL SC</li>
+                <li>🐞 JASA REMAKE APK BUG</li>
+                <li>🤖 JASA FIX SC</li>
+                <li>🔓 JASA FIX APK BUG</li>
+                <li>🕷️ JASA PEMBUATAN APK BUG</li>
+            </ul>
+        </section>
+        
+        <section id="benefits">
+            <h2>⭐ PT LEXZY BENEFIT?</h2>
+            <ul class="benefit-list">
+                <li>🎯 GET FUNCTION DELAY</li>
+                <li>🛠️ GET FUNCTION FREEZE</li>
+                <li>🌐 GET MURID BANNED</li>
+                <li>🔓 GET MURID UNBAND</li>
+                <li>📊 GET SC DDOS FREE UP</li>
+                <li>📱 GET FUNCTION DELAY INVIS</li>
+                <li>📝 GET FUNCTION DELAY HARD</li>
+                <li>🎸 GET FUNCTION BLANK INVIS</li>
+                <li>🤝 GET FUNCTION BLANK HARD</li>
+                <li>👨‍💼 GET ADMIN ALL GB</li>
+                <li>📦 GET ALL BASE APK/SC</li>
+                <li>⏰ GET DORONGAN 24JAM</li>
+                <li>🕊️ GET FUNCTION FC CALL</li>
+                <li>😈 GET FUNCTION FC IPHONE</li>
+                <li>☠️ GET FUNCTION FC INVIS</li>
+                <li>🥱 GET FUNCTION FC DOK</li>
+                <li>😎 GET FUNCTION JOKOWI</li>
+                <li>🤙 GET FUNCTION MEGAWATI</li>
+                <li>🤩 GET FUNCTION PRABOWO</li>
+                <li>😝 GET FUNCTION CRASH IPHONE</li>
+                <li>🥴 GET FUNCTION CRASH DEL CONTACT</li>
+                <li>🚀 DAN LAIN LAIN NYA</li>
+                <li>PRICE? 50.000</li>
+            </ul>
+        </section>
+        
+        <section id="languages">
+            <h2>🤖 LIST APK BUG</h2>
+            <ul class="language-list">
+                <li>🔥 APK BUG DEMON 15K 1B</li>
+                <li>🥵 APK BUG DEMON 20K 2B</li>
+                <li>😈 APK BUG DEMON 25K PERMANEN</li>
+                <li>👻 APK BUG PHANTOM 25K 1B</li>
+                <li>🥴 APK BUG PHANTOM 30K PERMANEN</li>
+                <li>🤙 RESS APK PHANTOM 40K 1B</li>
+                <li>😎 RESS PHANTOM 50K PERMANEN</li>
+                <li>🥴 OWNER PHANTOM 60K 1B</li>
+                <li>😎 OWNER PHANTOM 65K PERMANEN</li>
+                <li>👻 DAN LAIN LAIN TANYAKAN AJA</li>
+            </ul>
+        </section>
+        
+        <section id="payment">
+            <h2>💳 PAYMENT LEXZY MODSS</h2>
+            <div class="payment-section">
+                <p>Nomor Dana: <strong>082382166487</strong></p>
+                <button class="copy-btn" onclick="copyDanaNumber()">
+                    <i class="fas fa-copy"></i> Salin Nomor Dana
+                </button>
+                <img src="https://files.catbox.moe/4mmac6.jpg" alt="QRIS Payment" class="qris-code">
+                <p>Scan QRIS di atas untuk pembayaran</p>
+            </div>
+        </section>
+    </div>
+    
+    <div class="notification" id="notification">Nomor Dana berhasil disalin!</div>
+    
+    <footer>
+        <p>© 2023-2026 PRODUK LEXZY MODSS 6666 - All Rights Reserved</p>
+    </footer>
+
+    <script>
+        // Membuat efek bintang
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starsCount = 150;
+            
+            for (let i = 0; i < starsCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                const size = Math.random() * 3;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                
+                star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                star.style.animationDelay = `${Math.random() * 2}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        function checkScroll() {
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (sectionTop < windowHeight * 0.85) {
+                    section.classList.add('visible');
+                }
+            });
+        }
+        
+        // Scroll ke section
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+        
+        // Salin nomor Dana
+        function copyDanaNumber() {
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = '082382166487';
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+            
+            const notification = document.getElementById('notification');
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 2000);
+        }
+      
+        window.onload = function() {
+            createStars();
+            checkScroll();
+        };
+        
+        window.addEventListener('scroll', checkScroll);
+    </script>
+</body>
+</html>
